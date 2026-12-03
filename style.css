@@ -132,6 +132,10 @@ button {
   gap: 11px;
 }
 
+.stories-topbar-actions .profile-link[hidden] {
+  display: none;
+}
+
 .stories-topbar-actions .profile-link,
 .stories-topbar-actions .topbar-link {
   font-size: 10px;
@@ -1438,6 +1442,16 @@ textarea:focus-visible {
 
 .story-compose {
   padding: 22px;
+}
+
+.story-compose[hidden] {
+  display: none;
+}
+
+.stories-access-note {
+  margin: 10px 0 0;
+  color: rgba(234, 232, 247, 0.72);
+  font-size: 11px;
 }
 
 .story-compose h2,

@@ -11,6 +11,10 @@ const setupNotice = document.querySelector("#story-setup-notice");
 const feedStatus = document.querySelector("#feed-status");
 const storyFeed = document.querySelector("#story-feed");
 const composeHint = document.querySelector("#story-compose-hint");
+const storyCompose = document.querySelector("#story-compose");
+const storiesAccessNote = document.querySelector("#stories-access-note");
+const storiesProfileLink = document.querySelector("#stories-profile-link");
+const storiesSignInLink = document.querySelector("#stories-signout");
 const printTitle = document.querySelector("#story-print-title");
 const printAuthor = document.querySelector("#story-print-author");
 const printDate = document.querySelector("#story-print-date");
@@ -127,8 +131,9 @@ function renderStory(story, profileMap, likes, comments, commentProfiles) {
   card.append(body);
 
   const storyLikes = likes.filter((like) => like.story_id === story.id);
-  const likedByCurrentUser = storyLikes.some(
-    (like) => like.user_id === currentUser.value.id,
+  const likedByCurrentUser = Boolean(
+    currentUser.value &&
+      storyLikes.some((like) => like.user_id === currentUser.value.id),
   );
   const actions = createElement("div", "story-card-actions");
   const likeButton = createElement(
@@ -141,9 +146,14 @@ function renderStory(story, profileMap, likes, comments, commentProfiles) {
     "aria-pressed",
     likedByCurrentUser ? "true" : "false",
   );
-  likeButton.addEventListener("click", () =>
-    toggleLike(story.id, likedByCurrentUser, likeButton),
-  );
+  likeButton.disabled = !currentUser.value;
+  if (currentUser.value) {
+    likeButton.addEventListener("click", () =>
+      toggleLike(story.id, likedByCurrentUser, likeButton),
+    );
+  } else {
+    likeButton.title = "Sign in to like stories";
+  }
   actions.append(likeButton);
   const pdfButton = createElement(
     "button",
@@ -157,7 +167,7 @@ function renderStory(story, profileMap, likes, comments, commentProfiles) {
     printStory(story, authorName, imageUrl, pdfButton),
   );
   actions.append(pdfButton);
-  if (story.user_id === currentUser.value.id) {
+  if (currentUser.value && story.user_id === currentUser.value.id) {
     const deleteButton = createElement(
       "button",
       "button button-outline story-delete-button",
@@ -194,11 +204,16 @@ function renderStory(story, profileMap, likes, comments, commentProfiles) {
   commentInput.type = "text";
   commentInput.name = "comment";
   commentInput.maxLength = 1000;
-  commentInput.placeholder = "Write a comment…";
+  commentInput.placeholder = currentUser.value
+    ? "Write a comment…"
+    : "Sign in to comment";
   commentInput.setAttribute("aria-label", `Comment on ${story.title}`);
   commentInput.required = true;
+  commentInput.disabled = !currentUser.value;
   const commentButton = createElement("button", "button button-outline", "Comment");
   commentButton.type = "submit";
+  commentButton.disabled = !currentUser.value;
+  if (!currentUser.value) commentButton.title = "Sign in to comment";
   commentForm.append(commentInput, commentButton);
   commentForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -211,7 +226,6 @@ function renderStory(story, profileMap, likes, comments, commentProfiles) {
 }
 
 async function loadStories() {
-  if (!currentUser.value) return;
   setFeedStatus("Loading stories…");
   storyFeed.replaceChildren();
 
@@ -639,6 +653,7 @@ window.addEventListener("storage", (event) => {
 document
   .querySelector("#stories-signout")
   .addEventListener("click", async (event) => {
+    if (!currentUser.value) return;
     event.preventDefault();
     if (client) {
       try {
@@ -654,7 +669,21 @@ document
     window.location.assign("index.html");
   });
 
+function updateStoriesAccess() {
+  const isSignedIn = Boolean(currentUser.value);
+  storyCompose.hidden = !isSignedIn;
+  storiesProfileLink.hidden = !isSignedIn;
+  storiesSignInLink.textContent = isSignedIn ? "Sign out" : "Sign in";
+  storiesAccessNote.hidden = isSignedIn;
+  if (!isSignedIn) {
+    storiesAccessNote.textContent = client
+      ? "Viewing public stories. Sign in to publish, like, or comment."
+      : "Viewing stories saved in this browser. Configure Supabase to share stories with other users.";
+  }
+}
+
 async function initializeStories() {
+  updateStoriesAccess();
   if (!client) {
     setupNotice.textContent =
       "Local demo mode: stories, likes, comments, and images are saved only in this browser. Configure Supabase to share them with other devices.";
@@ -668,23 +697,17 @@ async function initializeStories() {
     } catch {
       currentUser.value = null;
     }
-    if (!currentUser.value) {
-      window.location.replace("index.html");
-      return;
-    }
-    applyNotesDraft();
+    updateStoriesAccess();
+    if (currentUser.value) applyNotesDraft();
     await loadStories();
     return;
   }
 
   const { data, error } = await client.auth.getUser();
   if (error) throw error;
-  if (!data.user) {
-    window.location.replace("index.html");
-    return;
-  }
   currentUser.value = data.user;
-  applyNotesDraft();
+  updateStoriesAccess();
+  if (currentUser.value) applyNotesDraft();
   await loadStories();
 }
 

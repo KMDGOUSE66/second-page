@@ -30,7 +30,7 @@
         </a>
         <nav class="topbar-actions stories-topbar-actions" aria-label="Account">
           <a class="profile-link" href="home.html">Transcriber</a>
-          <a class="profile-link" href="profile.html">Profile</a>
+          <a class="profile-link" href="profile.html" id="stories-profile-link">Profile</a>
           <a class="topbar-note topbar-link" href="index.html" id="stories-signout">Sign out</a>
         </nav>
       </header>
@@ -40,10 +40,11 @@
           <p class="eyebrow"><span></span> THE VOXNOTE COMMUNITY</p>
           <h1 id="stories-title">Stories <span>worth sharing.</span></h1>
           <p class="intro-copy">Share an idea, a learning moment, or a story with the community.</p>
+          <p class="stories-access-note" id="stories-access-note" hidden></p>
         </section>
 
         <div class="stories-layout">
-          <section class="story-compose card" aria-labelledby="compose-title">
+          <section class="story-compose card" id="story-compose" aria-labelledby="compose-title">
             <p class="section-kicker">CREATE A POST</p>
             <h2 id="compose-title">Share your story</h2>
             <p class="story-compose-hint" id="story-compose-hint">Your post and optional image will be visible to other users.</p>

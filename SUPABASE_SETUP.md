@@ -12,7 +12,7 @@ Create a project at [supabase.com](https://supabase.com), then open **Project Se
 
 Open the project's **SQL Editor**, paste the contents of `supabase-setup.sql`, and run it. The script creates the profile, story, like, and comment tables, row-level security policies, and a public `story-images` bucket with a 5 MB image limit.
 
-Stories, display names, comments, likes, and uploaded images are public to anyone who can reach the project. Users must sign in to publish, like, comment, or delete their own stories. Deleting a story also removes its associated image when storage cleanup succeeds. Do not post private or sensitive information.
+Stories, display names, comments, likes, and uploaded images are public to anyone who can reach the project. Visitors can browse stories without signing in; users must sign in to publish, like, comment, or delete their own stories. Deleting a story also removes its associated image when storage cleanup succeeds. Do not post private or sensitive information.
 
 ## 3. Add the public client settings
 
