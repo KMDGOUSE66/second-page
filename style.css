@@ -2130,11 +2130,76 @@ textarea:focus-visible {
 
   .print-document {
     display: block;
+    position: relative;
+    isolation: isolate;
     color: #242641;
   }
 
+  .print-document::before {
+    position: fixed;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    color: rgba(112, 81, 219, 0.075);
+    content: "KMD GOUSE";
+    font-size: 58pt;
+    font-weight: 800;
+    letter-spacing: 5pt;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-32deg);
+    white-space: nowrap;
+  }
+
+  .print-document > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .print-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #e5e3ed;
+  }
+
+  .print-brand-mark {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 10px;
+    color: #fff;
+    background: #7051db;
+    font-size: 9pt;
+    font-weight: 800;
+    letter-spacing: 0.4pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-brand-name {
+    display: grid;
+    gap: 2px;
+  }
+
+  .print-brand-name strong {
+    color: #242641;
+    font-size: 14pt;
+    letter-spacing: -0.3pt;
+  }
+
+  .print-brand-name small {
+    color: #777589;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 1.2pt;
+  }
+
   .print-kicker {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     color: #7051db;
     font-size: 9pt;
     font-weight: 700;
