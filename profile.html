@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11142b" />
+    <title>My Profile | VoxNote by Gouse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="profile.js" defer></script>
+  </head>
+  <body class="auth-page">
+    <div class="auth-shell">
+      <header class="auth-topbar">
+        <a class="brand" href="home.html" aria-label="VoxNote by Gouse home">
+          <span class="brand-mark" aria-hidden="true">VNG</span>
+          <span class="brand-name">VoxNote<span>by Gouse</span></span>
+        </a>
+        <nav class="profile-top-actions" aria-label="Workspace navigation">
+          <a href="home.html">Back to workspace</a>
+          <a href="index.html" id="profile-signout">Sign out</a>
+        </nav>
+      </header>
+
+      <main class="profile-main">
+        <section class="profile-card card" aria-labelledby="profile-heading">
+          <div class="profile-card-heading">
+            <div class="profile-avatar-large" id="profile-avatar-large" aria-hidden="true">VN</div>
+            <div>
+              <p class="section-kicker">YOUR ACCOUNT</p>
+              <h1 id="profile-heading">Profile settings</h1>
+              <p>Update your account name and email address.</p>
+            </div>
+          </div>
+
+          <form class="auth-form profile-form" id="profile-form">
+            <label for="profile-name">Display name</label>
+            <div class="auth-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <input id="profile-name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="80" required />
+            </div>
+
+            <label for="profile-email">Email address</label>
+            <div class="auth-input-wrap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <input id="profile-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <button class="button button-primary auth-submit" type="submit">
+              <span>Save profile</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="auth-feedback" id="profile-feedback" role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="profile-session-note" id="profile-mode-note">
+            <span aria-hidden="true">i</span>
+            Your display name is visible to other users on stories. Supabase manages your account and email verification.
+          </p>
+        </section>
+      </main>
+
+      <p class="auth-copyright">VoxNote by Gouse <span>·</span> <span class="founder-info"><img src="assets/founder.jpeg" alt="KMDGOUSE, founder of VoxNote by Gouse"><strong>Founder: KMDGOUSE</strong></span> <span>·</span> © <span id="profile-year"></span></p>
+    </div>
+  </body>
+</html>

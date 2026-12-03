@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11142b" />
+    <meta
+      name="description"
+      content="Share your stories and discover posts from the VoxNote community."
+    />
+    <title>Community Stories | VoxNote by Gouse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="supabase-client.js" defer></script>
+    <script src="stories.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="home.html" aria-label="VoxNote by Gouse home">
+          <span class="brand-mark" aria-hidden="true">VNG</span>
+          <span class="brand-name">VoxNote<span>by Gouse</span></span>
+        </a>
+        <nav class="topbar-actions stories-topbar-actions" aria-label="Account">
+          <a class="profile-link" href="home.html">Transcriber</a>
+          <a class="profile-link" href="profile.html">Profile</a>
+          <a class="topbar-note topbar-link" href="index.html" id="stories-signout">Sign out</a>
+        </nav>
+      </header>
+
+      <main class="stories-main">
+        <section class="intro" aria-labelledby="stories-title">
+          <p class="eyebrow"><span></span> THE VOXNOTE COMMUNITY</p>
+          <h1 id="stories-title">Stories <span>worth sharing.</span></h1>
+          <p class="intro-copy">Share an idea, a learning moment, or a story with the community.</p>
+        </section>
+
+        <div class="stories-layout">
+          <section class="story-compose card" aria-labelledby="compose-title">
+            <p class="section-kicker">CREATE A POST</p>
+            <h2 id="compose-title">Share your story</h2>
+            <p class="story-compose-hint" id="story-compose-hint">Your post and optional image will be visible to other users.</p>
+            <form id="story-form">
+              <label for="story-title">Title</label>
+              <input id="story-title" name="title" type="text" maxlength="120" placeholder="Give your story a title" required />
+              <label for="story-body">Your story</label>
+              <textarea id="story-body" name="body" maxlength="10000" rows="7" placeholder="What would you like to share?" required></textarea>
+              <label for="story-image">Add an image <span>(optional)</span></label>
+              <input id="story-image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+              <p class="story-image-hint">JPG, PNG, WebP or GIF · Up to 5 MB</p>
+              <button class="button button-primary story-submit" id="publish-button" type="submit">
+                <span>Publish story</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13m11-11-7 20-4-9-9-4 20-7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <p class="story-feedback" id="story-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <div class="story-setup-notice" id="story-setup-notice" role="status" aria-live="polite" hidden></div>
+          </section>
+
+          <section class="story-feed-section" aria-labelledby="feed-title">
+            <div class="story-feed-heading">
+              <div>
+                <p class="section-kicker">COMMUNITY FEED</p>
+                <h2 id="feed-title">Latest stories</h2>
+              </div>
+              <button class="button button-outline story-refresh" id="refresh-stories" type="button" aria-label="Refresh stories">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5m-4.1-3A8 8 0 0 1 18 6l2 6M4 12l2 6a8 8 0 0 0 13.1-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Refresh</span>
+              </button>
+            </div>
+            <p class="feed-status" id="feed-status" role="status" aria-live="polite">Loading stories…</p>
+            <div class="story-feed" id="story-feed"></div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>Share thoughtfully. Learn from each other.</p>
+        <p>VoxNote by Gouse <span class="footer-dot">·</span> <span class="founder-info"><img src="assets/founder.jpeg" alt="KMDGOUSE, founder of VoxNote by Gouse"><strong>Founder: KMDGOUSE</strong></span> <span class="footer-dot">·</span> © <span id="stories-year"></span></p>
+      </footer>
+    </div>
+    <article class="print-document" id="story-print-document" aria-hidden="true">
+      <p class="print-kicker">VOXNOTE BY GOUSE · COMMUNITY STORY</p>
+      <h1 id="story-print-title"></h1>
+      <p class="print-date">Shared by <strong id="story-print-author"></strong> · <time id="story-print-date"></time></p>
+      <hr />
+      <img class="story-print-image" id="story-print-image" alt="" hidden />
+      <div class="print-notes" id="story-print-body"></div>
+      <p class="print-footer">Saved from VoxNote by Gouse</p>
+    </article>
+  </body>
+</html>

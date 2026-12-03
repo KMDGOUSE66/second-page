@@ -1,0 +1,32 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start VoxNote web server",
+            "type": "process",
+            "command": "python",
+            "args": [
+                "-u",
+                "-m",
+                "http.server",
+                "8765",
+                "--bind",
+                "127.0.0.1"
+            ],
+            "isBackground": true,
+            "problemMatcher": {
+                "base": "$tsc-watch",
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^Serving HTTP on",
+                    "endsPattern": "^Serving HTTP on .* port 8765"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": false
+            }
+        }
+    ]
+}
